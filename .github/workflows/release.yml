@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Engineering_Unity.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub Release with the zip
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Engineering v${{ github.run_number }}
+          body: "Download Engineering_Unity.zip below, then follow the README to run it in Unity."
+          files: Engineering_Unity.zip
